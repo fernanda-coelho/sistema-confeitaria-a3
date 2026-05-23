@@ -10,7 +10,6 @@ class EncomendaCreate(BaseModel):
     cliente: str = Field(..., min_length=1)
 
 
-
 class EncomendaOut(BaseModel):
     id: int
     titulo: str
@@ -26,3 +25,11 @@ class EncomendaOut(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class EncomendaUpdate(BaseModel):
+    titulo: Optional[str] = None
+    descricao: Optional[str] = None
+    tipo_bolo: Optional[str] = Field(None, pattern="^(simples|confeitado|casamento)$")
+    data_entrega: Optional[date] = None
+    cliente: Optional[str] = None
